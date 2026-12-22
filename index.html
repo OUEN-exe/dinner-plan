@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>A little question 🍽️</title>
-<meta name="claude:search" content="A playful pink-and-white invitation page. It starts with a name check, then three short questions about you, then asks whether you would like to try good food together, with a Yes button that grows and a No button that jumps away each time it is pressed. After saying yes you pick a cuisine, choose a restaurant or cafe from a short list, and request a table by choosing a date, time and seating. Similar to a cute 'will you go out with me' proposal page.">
+<meta name="claude:search" content="A playful pink-and-white invitation page. It starts with a name check and a short notebook-style trip through school memories, then three short questions about you, then asks whether you would like to try good food together, with a Yes button that grows and a No button that jumps away each time it is pressed. After saying yes you pick a cuisine, choose a restaurant or cafe from a short list, and request a table by choosing a date, time and seating. Similar to a cute 'will you go out with me' proposal page.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fff3f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2b1021" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg1:#fffafb; --bg2:#ffe9f0; --card:rgba(255,255,255,.86); --ink:#4a2a3a; --muted:#9a6a80;
@@ -116,6 +116,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 #orl{display:flex;align-items:center;gap:12px;margin:-2px 0 14px;font-weight:800;color:var(--muted)}
 #orl::before,#orl::after{content:"";flex:1;height:1.5px;background:var(--line)}
 .ta{border-radius:22px;min-height:104px;resize:none;text-align:left;padding:14px 18px;line-height:1.4}
+.card.paper{background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 10px;padding-left:46px;text-align:left;position:relative}
+.paper::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:2px;background:#f59fb8;opacity:.7}
+.paper .btn{display:block;margin:0 auto}
+.hw{font-family:Caveat,"Segoe Script","Bradley Hand",cursive;font-size:1.9rem;line-height:1.15;font-weight:700;margin:0 0 12px}
+.mem{list-style:none;margin:10px 0 18px;padding:0;min-height:128px}
+.mem li{font-family:Caveat,"Segoe Script","Bradley Hand",cursive;font-size:1.45rem;line-height:32px;font-weight:600;animation:pop .6s both}
+.scene{position:relative;max-width:300px;margin:0 auto 8px}
+.scene svg{width:100%;display:block}
+.bub{position:absolute;top:0;background:#fff;color:#4a2a3a;font-weight:800;font-size:.8rem;padding:6px 10px;border-radius:14px;opacity:0;box-shadow:0 4px 10px var(--shadow)}
+.bub.l{left:0}.bub.r{right:0}
+.screen.active .bub{animation:pop .5s forwards}
+.screen.active .b2{animation-delay:1.3s}
+.cap{opacity:0}
+.screen.active .cap{animation:pop .6s 2.6s forwards}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+.opts{display:grid;gap:10px;margin:20px 0 6px}
 @media (max-width:480px){
   .screen{padding:28px 30px 84px}
   .card{max-width:340px;padding:26px 20px 24px;border-radius:28px}
@@ -126,6 +142,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 }
 @media (prefers-reduced-motion:reduce){
   #bg i,.big{animation:none}
+  .bub,.cap,.mem li{opacity:1;animation:none!important}
   .screen,#yes,#row,#no.fly{transition-duration:.01s}
 }
 </style>
@@ -152,6 +169,55 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
   </div>
 </section>
 
+<section class="screen" id="sl">
+  <div class="card">
+    <div class="emoji">✨</div>
+    <h1 style="font-style:italic;font-weight:500">Of all the things life has brought my way, meeting you remains one of my favourites.</h1>
+    <div style="margin-top:24px"><button class="btn" id="lnext">Continue</button></div>
+  </div>
+</section>
+
+<section class="screen" id="sm">
+  <div class="card paper">
+    <div class="hw" id="mt"></div>
+    <ul class="mem" id="ml"></ul>
+    <button class="btn" id="mnext">Take me back</button>
+  </div>
+</section>
+
+<section class="screen" id="sd">
+  <div class="card">
+    <div class="scene">
+      <svg viewBox="0 0 220 120" aria-hidden="true"><rect x="0" y="113" width="220" height="3" rx="1.5" fill="#fbd3e0"/><rect x="12" y="72" width="88" height="8" rx="3" fill="#e5b184"/><rect x="22" y="80" width="5" height="33" fill="#c98f5f"/><rect x="85" y="80" width="5" height="33" fill="#c98f5f"/><path d="M40 72v-8a16 16 0 0 1 32 0v8z" fill="#f08fb0"/><circle cx="56" cy="46" r="13" fill="#ffd9c2"/><path d="M43 44a13 13 0 0 1 26 0c-6-6-20-6-26 0z" fill="#5a3a2e"/><rect x="120" y="72" width="88" height="8" rx="3" fill="#e5b184"/><rect x="130" y="80" width="5" height="33" fill="#c98f5f"/><rect x="193" y="80" width="5" height="33" fill="#c98f5f"/><path d="M148 72v-8a16 16 0 0 1 32 0v8z" fill="#9fb4e6"/><circle cx="164" cy="46" r="13" fill="#ffd9c2"/><path d="M151 44a13 13 0 0 1 26 0c-6-6-20-6-26 0z" fill="#3b2a25"/></svg>
+      <span class="bub l">Psst… guess what?</span>
+      <span class="bub r b2">Tell me everything!</span>
+    </div>
+    <h1>We used to sit together</h1>
+    <p class="cap">We never ran out of things to talk about.</p>
+    <div style="margin-top:22px"><button class="btn" id="dnext">Continue</button></div>
+  </div>
+</section>
+
+<section class="screen" id="sz">
+  <div class="card">
+    <p id="zn" style="font-weight:800;font-size:.9rem;margin-bottom:12px"></p>
+    <h1 id="zt"></h1>
+    <div class="opts" id="zo"></div>
+    <textarea id="zw" class="field ta" maxlength="200" aria-label="Your answer" placeholder="Write it here…" style="display:none;margin:12px 0 0"></textarea>
+    <p id="zf" style="min-height:1.6em;margin:10px 0 14px"></p>
+    <button class="btn" id="znext" disabled>Next</button>
+  </div>
+</section>
+
+<section class="screen" id="sh">
+  <div class="card">
+    <div class="emoji">⏳</div>
+    <h1>A lot has changed since then.</h1>
+    <p>Let’s catch up properly.</p>
+    <div style="margin-top:24px"><button class="btn" id="hnext">Okay</button></div>
+  </div>
+</section>
+
 <section class="screen" id="s0">
   <div class="card">
     <div class="big" id="heartBig"></div>
@@ -165,6 +231,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
   <div class="card">
     <p id="qn" style="font-weight:800;font-size:.9rem;margin-bottom:12px"></p>
     <h1 id="qt"></h1>
+    <div class="opts" id="qo" style="display:none"></div>
     <textarea id="qa" class="field ta" maxlength="400" aria-label="Your answer" style="margin:22px 0 16px"></textarea>
     <button class="btn" id="qnext" disabled>Next</button>
     
@@ -214,6 +281,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
     <div class="emoji">🍽️</div>
     <h1>Let’s reserve a table</h1>
     <p id="at"></p>
+    <p style="margin-top:10px;font-size:.92rem">I’m a bit busy until January 15, so dates open after that. But we can always grab a coffee together again ☕</p>
     <label class="lbl">Date<input class="field" type="date" id="date"></label>
     <label class="lbl">Time<input class="field" type="time" id="time" step="900"></label>
     <div class="lbl">Where would you like to sit?</div>
@@ -230,6 +298,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
     <div class="sum" id="sum"></div>
     <p>Great taste. I’ll take care of the rest.</p>
     <div style="margin-top:20px"><button class="btn ghost" id="again" style="padding:10px 22px;font-size:1rem">Changed your mind? Pick again</button></div>
+    <div id="anon" style="display:none;margin-top:26px"><p style="font-weight:800;margin-bottom:10px">Wanna chat with me anonymously?</p><a class="btn" id="anonA" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;padding:10px 22px;font-size:1rem">Open the Telegram bot</a></div>
   </div>
 </section>
 
@@ -308,7 +377,7 @@ yes.addEventListener('click',()=>{
 });
 
 /* page 2: cuisine */
-const cuisines=[['🍝','Italian'],['🍣','Japanese'],['🍲','Korean'],['🥟','Chinese'],['🥙','Turkish'],['🥐','French'],['☕','Just a coffee']];
+const cuisines=[['🍝','Italian'],['🍣','Japanese'],['🍲','Korean'],['🥙','Turkish'],['🍚','Milliy'],['🍔','Fast Food'],['☕','Just a coffee']];
 const chips=$('#chips'), other=$('#other'), go=$('#go');
 let pick='';
 function setPick(v){pick=v;go.disabled=!v}
@@ -338,7 +407,13 @@ const mk=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="17" fill="#2c3a33"/><circle cx
 const dump=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-14 4q14-24 28 0q-14 9-28 0z" fill="#fff6e8" stroke="#ecd6b4" stroke-width="1.5"/><path d="M-8-2l2 5M-2-4l1 6M4-4l-1 6M9-2l-2 5" stroke="#ecd6b4" stroke-width="1.5" stroke-linecap="round"/></g>`;
 const mac=(y,c)=>`<path d="M18 ${y}q32-24 64 0z" fill="${c}"/><rect x="20" y="${y}" width="60" height="6" rx="3" fill="#fff"/><path d="M18 ${y+6}h64q-32 12-64 0z" fill="${c}"/>`;
 const wedge=(a,b,c)=>`<path d="M50 50L${a}A32 32 0 0 1 ${b}z" fill="${c}" stroke="#fff6e6" stroke-width="1.5"/>`;
+const drum=t=>'<g transform="'+t+'"><rect x="-30" y="-3" width="24" height="6" rx="3" fill="#fff6e6"/><circle cx="-31" cy="-4" r="4" fill="#fff6e6"/><circle cx="-31" cy="4" r="4" fill="#fff6e6"/><ellipse cx="6" cy="0" rx="24" ry="16" fill="#d98a2b"/><ellipse cx="2" cy="-5" rx="14" ry="6" fill="#eaa94d" opacity=".7"/></g>';
 const ART={
+plov:'<circle cx="50" cy="50" r="42" fill="#fff"/><circle cx="50" cy="50" r="34" fill="#fff" stroke="#ffc2d6" stroke-width="2"/><ellipse cx="50" cy="54" rx="26" ry="22" fill="#e9b24f"/><g fill="#f08a3c"><rect x="30" y="46" width="12" height="3.5" rx="1.7" transform="rotate(-20 36 48)"/><rect x="52" y="40" width="12" height="3.5" rx="1.7" transform="rotate(25 58 42)"/><rect x="40" y="60" width="12" height="3.5" rx="1.7" transform="rotate(10 46 62)"/><rect x="58" y="56" width="12" height="3.5" rx="1.7" transform="rotate(-30 64 58)"/></g><g fill="#f6dfa0"><circle cx="40" cy="42" r="2.2"/><circle cx="62" cy="50" r="2.2"/><circle cx="48" cy="52" r="2.2"/><circle cx="35" cy="56" r="2.2"/></g><ellipse cx="50" cy="38" rx="9" ry="6" fill="#9a5a45"/><circle cx="60" cy="34" r="4" fill="#fff6e6"/>',
+samsa:'<ellipse cx="50" cy="82" rx="40" ry="8" fill="#fff"/><path d="M16 74L50 20l34 54z" fill="#e0a45e" stroke="#e0a45e" stroke-width="8" stroke-linejoin="round"/><path d="M26 70L50 32l24 38z" fill="#eab972"/><g fill="#fff6e6"><ellipse cx="42" cy="58" rx="3" ry="1.6"/><ellipse cx="56" cy="52" rx="3" ry="1.6"/><ellipse cx="50" cy="66" rx="3" ry="1.6"/><ellipse cx="60" cy="64" rx="3" ry="1.6"/></g>',
+chicken:'<ellipse cx="50" cy="88" rx="34" ry="5" fill="#5a2140" opacity=".1"/>'+drum('translate(44 34) rotate(-24)')+drum('translate(56 66) rotate(16)'),
+burger:'<ellipse cx="50" cy="90" rx="34" ry="4" fill="#5a2140" opacity=".12"/><path d="M16 46a34 28 0 0 1 68 0z" fill="#e3a152"/><g fill="#fff6e6"><ellipse cx="38" cy="30" rx="3" ry="1.6"/><ellipse cx="52" cy="26" rx="3" ry="1.6"/><ellipse cx="64" cy="33" rx="3" ry="1.6"/></g><path d="M14 50q6 5 12 0t12 0t12 0t12 0t12 0t12 0v4H14z" fill="#59b36a"/><rect x="16" y="54" width="68" height="6" rx="3" fill="#ffd35a"/><rect x="14" y="60" width="72" height="10" rx="5" fill="#7a4a35"/><path d="M16 72h68a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="#e3a152"/>',
+fries:'<g fill="#ffd35a" stroke="#e8b83a" stroke-width="1"><rect x="26" y="16" width="9" height="46" rx="3" transform="rotate(-10 30 40)"/><rect x="37" y="10" width="9" height="50" rx="3"/><rect x="49" y="14" width="9" height="48" rx="3" transform="rotate(6 53 40)"/><rect x="60" y="18" width="9" height="44" rx="3" transform="rotate(14 64 40)"/></g><path d="M22 54h56l-6 36H28z" fill="#ff5c6e"/><path d="M24 62h52" stroke="#fff" stroke-width="3" opacity=".7"/>',
 pizza:'<circle cx="50" cy="50" r="42" fill="#e9a65a"/><circle cx="50" cy="50" r="35" fill="#ffd27d"/><g fill="#d9453b"><circle cx="38" cy="38" r="7"/><circle cx="62" cy="40" r="7"/><circle cx="50" cy="62" r="7"/><circle cx="31" cy="60" r="5"/><circle cx="69" cy="62" r="5"/></g><path d="M50 15V85M15 50H85" stroke="#e9a65a" stroke-width="1.5" opacity=".7"/>',
 pizza2:'<circle cx="50" cy="50" r="42" fill="#e9a65a"/><circle cx="50" cy="50" r="35" fill="#ffe9b0"/><g fill="#e5534b"><circle cx="38" cy="40" r="9"/><circle cx="62" cy="44" r="9"/><circle cx="48" cy="64" r="9"/></g><g fill="#fffaf0"><circle cx="50" cy="48" r="7"/><circle cx="34" cy="58" r="5.5"/><circle cx="68" cy="62" r="5.5"/><circle cx="56" cy="30" r="5"/></g><g fill="#4f9d5d"><ellipse cx="40" cy="42" rx="5" ry="2.8" transform="rotate(-30 40 42)"/><ellipse cx="62" cy="46" rx="5" ry="2.8" transform="rotate(25 62 46)"/><ellipse cx="48" cy="66" rx="5" ry="2.8" transform="rotate(-10 48 66)"/></g>',
 pasta:'<circle cx="50" cy="50" r="42" fill="#fff"/><circle cx="50" cy="50" r="33" fill="#fff" stroke="#ffc2d6" stroke-width="2"/><circle cx="50" cy="50" r="22" fill="#f4cf75"/><path d="M33 50a17 17 0 0 1 34 0M37 50a13 13 0 0 1 26 0M41 50a9 9 0 0 1 18 0M33 54a17 17 0 0 0 34 0M38 56a12 12 0 0 0 24 0" stroke="#e0b04a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="50" cy="46" r="10" fill="#e0523f"/><ellipse cx="47" cy="42" rx="5" ry="2.8" fill="#4f9d5d" transform="rotate(-30 47 42)"/><ellipse cx="54" cy="43" rx="5" ry="2.8" fill="#5aa469" transform="rotate(30 54 43)"/>',
@@ -361,14 +436,15 @@ baguette:'<g transform="rotate(-22 50 33)"><rect x="4" y="22" width="92" height=
 latte:'<circle cx="50" cy="50" r="42" fill="#fff"/><rect x="76" y="46" width="14" height="8" rx="4" fill="#f4e3ea"/><circle cx="50" cy="50" r="27" fill="#fff" stroke="#f1dfe6" stroke-width="2"/><circle cx="50" cy="50" r="22" fill="#b5784b"/><path d="M50 63C34 52 34 38 44 38c4 0 6 2 6 5c0-3 2-5 6-5c10 0 10 14-6 25z" fill="#fff0dc"/>',
 bun:'<circle cx="50" cy="50" r="38" fill="#e0a45e"/><path d="M18 40q10-22 32-22t32 22q-16-6-32-6t-32 6z" fill="#fff" opacity=".5"/><path d="M50 50a4 4 0 0 1 8 0a9 9 0 0 1-18 0a15 15 0 0 1 30 0a21 21 0 0 1-42 0a27 27 0 0 1 54 0" stroke="#8a4b2a" stroke-width="4" fill="none" stroke-linecap="round"/>'
 };
-const ARTOF={'Olio':'pasta','Little Italy American Pizza':'pizza','Pizzeria Bella Napoli':'pizza2','Salute Cafe':'cake','iRamen':'ramen','Yaposha':'sushi','Sushi Wok Master':'maki','Mannam':'pot','Restaurant Seoul':'bibim','Headri':'pot2','Bamboo Noodle House':'noodles','Kitayskiy Restoran':'dumplings','Lajia Lapsha':'lajia','Bursa Family Restaurant':'kebab','Galata Türk':'tea','Köfte by Salikhov Gurman':'kofte','Bon!':'croissant','PAUL':'macaron','Le Buffet Gastro-Boulangerie':'baguette','Safia':'latte','Dom Vypechki':'bun'};
+const ARTOF={'Rayhon':'plov','Jiz Biz':'samsa','KFC':'chicken','Chief Burger':'burger','Feed Up':'fries','Olio':'pasta','Little Italy American Pizza':'pizza','Pizzeria Bella Napoli':'pizza2','Salute Cafe':'cake','iRamen':'ramen','Yaposha':'sushi','Sushi Wok Master':'maki','Mannam':'pot','Restaurant Seoul':'bibim','Headri':'pot2','Bamboo Noodle House':'noodles','Kitayskiy Restoran':'dumplings','Lajia Lapsha':'lajia','Bursa Family Restaurant':'kebab','Galata Türk':'tea','Köfte by Salikhov Gurman':'kofte','Bon!':'croissant','PAUL':'macaron','Le Buffet Gastro-Boulangerie':'baguette','Safia':'latte','Dom Vypechki':'bun'};
 const PLACES={
 Italian:[['Olio','A cozy table for Italian classics and a long, easy dinner.'],['Little Italy American Pizza','Big, cheesy American-style pizza made for sharing.'],['Pizzeria Bella Napoli','Napoli-style pizza and a warm, casual vibe.'],['Salute Cafe','A cozy cafe for pasta, dessert and easy conversation.']],
 Japanese:[['iRamen','Steaming bowls of ramen, perfect for a cozy evening.'],['Yaposha','A small, intimate sushi bar known for its sushi. Great for two.'],['Sushi Wok Master','Sushi and hot wok dishes: two favorites on one menu.']],
 Korean:[['Mannam','Cozy and generous. Try the warming soups or the famous cold noodles.'],['Restaurant Seoul','Traditional Korean dishes with free little treats from the kitchen. Many dishes are spicy.'],['Headri','A relaxed spot to share Korean dishes and talk.']],
-Chinese:[['Bamboo Noodle House','Warm, comforting noodles in an easygoing setting.'],['Kitayskiy Restoran','A classic Chinese menu with plenty to share.'],['Lajia Lapsha','Noodles are the star here: hearty and full of flavor.']],
+Milliy:[['Rayhon','Traditional Uzbek cuisine, hearty and warm, made for sharing.'],['Jiz Biz','A local spot for Uzbek classics and hearty meat dishes.']],
+'Fast Food':[['KFC','Crispy fried chicken, an easy classic for a quick meal.'],['Chief Burger','Juicy burgers and fries, simple and satisfying.'],['Feed Up','Quick, tasty comfort food for a casual hangout.']],
 Turkish:[['Bursa Family Restaurant','Turkish grills and a welcoming, family-style feel.'],['Galata Türk','Turkish classics with warm hospitality, from grills to sweets.'],['Köfte by Salikhov Gurman','Juicy köfte, simple and very satisfying.']],
-French:[['Bon!','A bright, friendly cafe for a relaxed brunch.'],['PAUL','French bakery classics: croissants, tarts and coffee.'],['Le Buffet Gastro-Boulangerie','Fresh bread, pastries and light French-style meals.']],
+
 'Just a coffee':[['Safia','Beautiful cakes and pastries with a really good coffee.'],['Dom Vypechki','Fresh baked goods and coffee in a homey spot.']]
 };
 let place='';
@@ -422,8 +498,8 @@ goP.onclick=toBook;
 const seatOpts=[['🪟','Near the window'],['🤫','A quieter spot'],['🛋️','Cozy sofa'],['✨','Surprise me']];
 let seat='';
 const seats=$('#seats'),date=$('#date'),time=$('#time'),book=$('#book');
-const d0=new Date();d0.setMinutes(d0.getMinutes()-d0.getTimezoneOffset());date.min=d0.toISOString().slice(0,10);
-const ready=()=>{book.disabled=!(date.value&&time.value&&seat)};
+const d0=new Date();d0.setMinutes(d0.getMinutes()-d0.getTimezoneOffset());{const t=d0.toISOString().slice(0,10);date.min=t>'2027-01-16'?t:'2027-01-16';}
+const ready=()=>{book.disabled=!(date.value&&date.value>=date.min&&time.value&&seat)};
 seatOpts.forEach(([ic,name])=>{
   const b=document.createElement('button');b.className='chip';b.type='button';
   const sp=document.createElement('span');sp.textContent=ic;b.append(sp,name);
@@ -454,7 +530,7 @@ function isDiyora(raw){
 const nm=$('#nm');
 function enter(){
   const v=nm.value.trim(); if(!v)return;
-  if(isDiyora(v)){who=v;startMusic();show('s0');}else show('sx');
+  if(isDiyora(v)){who=v;startMusic();show('sl');}else show('sx');
 }
 $('#nmGo').onclick=enter;
 nm.addEventListener('keydown',e=>{if(e.key==='Enter')enter();});
@@ -472,27 +548,89 @@ aud.addEventListener('timeupdate',()=>{if(!drag&&aud.duration)seek.value=aud.cur
 seek.addEventListener('input',()=>{drag=true;if(aud.duration)aud.currentTime=seek.value/1000*aud.duration;});
 seek.addEventListener('change',()=>{drag=false;});
 
+/* memories */
+$('#lnext').onclick=()=>{startMem();show('sm');};
+const MEM=['5th grade: same class, and we became friends.','We sat together and talked about everything.','7th grade: it got a little complicated 😅','8th grade: the whole year together.','Then we both left school.'];
+let mi=0;
+const ml=$('#ml'),mnext=$('#mnext');
+function startMem(){mi=0;ml.innerHTML='';$('#mt').textContent='Hey Diyora… do you remember?';mnext.textContent='Take me back';}
+mnext.onclick=()=>{
+  if(mi<MEM.length){
+    const li=document.createElement('li');li.textContent=MEM[mi];ml.appendChild(li);mi++;
+    mnext.textContent=mi<MEM.length?'Next':'Continue';
+  }else show('sd');
+};
+$('#dnext').onclick=()=>{zi=0;zs=0;zr.length=0;zwt.length=0;showZ();show('sz');};
+const QZ=[
+ ['Which subject’s teacher did you hate the most?',['Math','Mother tongue','Physics','Another teacher🤨'],-1,'','',true,['Numbers never loved you back 😄','Brave choice 😄','Physics hurts everyone 😅','Tell me who 👀']],
+ ['What did we do the most when we sat together?',['Talk, talk and talk','Study seriously','Sleep in class'],0,'Exactly. We never stopped.','Nope, we mostly talked 😄'],
+ ['Why did you slap my face back then? 🤔',['I was angry😡','You offended me🥲','Your face was fluffy and cute😁','Other reason?'],-1,'','',true,['Okay, fair 😅','Hmm, maybe I deserved it 🥲','I knew it 😏','Tell me the real reason 👀']]
+];
+let zi=0,zs=0;const zr=[],zwt=[];
+const zo=$('#zo'),zf=$('#zf'),znext=$('#znext'),zw=$('#zw');
+function updZ(){
+  const q=QZ[zi],i=zr[zi];
+  const w=q[5]&&i===q[1].length-1;
+  zw.style.display=w?'':'none';
+  znext.disabled=i===undefined||(w&&!zw.value.trim());
+}
+function zAns(k){const q=QZ[k],i=zr[k];if(i===undefined)return '(no answer)';return q[5]&&i===q[1].length-1?q[1][i]+': '+(zwt[k]||''):q[1][i];}
+zw.addEventListener('input',updZ);
+function showZ(){
+  const q=QZ[zi];
+  $('#zn').textContent='Remember when… '+(zi+1)+' of '+QZ.length;
+  $('#zt').textContent=q[0];
+  zo.innerHTML='';zf.textContent='';znext.disabled=true;zw.value='';zw.style.display='none';
+  znext.textContent=zi===QZ.length-1?'Continue':'Next';
+  q[1].forEach((o,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o;
+    b.onclick=()=>{
+      zo.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));zr[zi]=i;
+      b.classList.add('on');
+      
+      zf.textContent=q[2]<0?(q[6]?q[6][i]:''):(i===q[2]?q[3]:q[4]);
+      updZ();
+    };
+    zo.appendChild(b);
+  });
+}
+znext.onclick=()=>{zwt[zi]=zw.value.trim();if(zi<QZ.length-1){zi++;showZ();}else show('sh');};
+$('#hnext').onclick=()=>show('s0');
+
 /* three questions */
 const QS=[
  ['If you could change one of the bad events from your past, what would it be?','Type your answer…'],
  ['What’s your favorite music?','A song, an artist, a genre…'],
  ['How do you see yourself in the future?','Type your answer…']
 ];
-let qi=0;const ans=[];
-const qa=$('#qa'),qnext=$('#qnext');
+let qi=0,qsel=-1;const ans=[];
+const qa=$('#qa'),qnext=$('#qnext'),qo=$('#qo');
+function setupOpts(){
+  const o=QS[qi][2];qo.innerHTML='';
+  qo.style.display=o?'':'none';qa.style.display=o?'none':'';
+  if(o)o.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.onclick=()=>{qo.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');qsel=i;updQ();};qo.appendChild(b);});
+}
+function updQ(){
+  const o=QS[qi][2];
+  if(!o){qnext.disabled=!qa.value.trim();return;}
+  const other=qsel===o.length-1;
+  qa.style.display=other?'':'none';
+  qnext.disabled=qsel<0||(other&&!qa.value.trim());
+}
+function getAns(){const o=QS[qi][2];if(!o)return qa.value.trim();const t=o[qsel];return qsel===o.length-1?t+': '+qa.value.trim():t;}
 function showQ(){
   $('#qn').textContent='Question '+(qi+1)+' of '+QS.length;
   $('#qt').textContent=QS[qi][0];
-  qa.placeholder=QS[qi][1];qa.value='';qnext.disabled=true;
-  qnext.textContent=qi===QS.length-1?'Unlock my surprise':'Next';
+  qa.placeholder=QS[qi][1];qa.value='';qsel=-1;setupOpts();
+  qnext.textContent=qi===QS.length-1?'Unlock my surprise':'Next';updQ();
 }
 function nextQ(skip){
-  ans[qi]=skip?'(skipped)':qa.value.trim();
+  ans[qi]=getAns();
   if(qi<QS.length-1){qi++;showQ();return;}
-  notify('📝 '+who+' answered your questions:\n\n'+QS.map((q,i)=>(i+1)+'. '+q[0]+'\n'+ans[i]).join('\n\n'));
+  notify('📝 '+who+' answered your questions.\n\nQuiz:\n'+QZ.map((q,k)=>(k+1)+'. '+q[0]+'\n'+zAns(k)).join('\n\n')+'\n\nQuestions:\n'+QS.map((q,i)=>(i+1)+'. '+q[0]+'\n'+ans[i]).join('\n\n'));
   show('s1');
 }
-qa.addEventListener('input',()=>{qnext.disabled=!qa.value.trim();});
+qa.addEventListener('input',updQ);
 qnext.onclick=()=>nextQ(false);
 
 
@@ -505,11 +643,13 @@ $('#again').onclick=()=>{
   show('s2');
 };
 
-/* telegram: token and chat id live in config.js */
+const ANON_LINK='https://t.me/talkchaattbot';
+if(ANON_LINK){$('#anonA').href=ANON_LINK;$('#anon').style.display='';}
+/* telegram messages go through a relay; its address is in config.js */
 
 function notify(text){
-  if(!TG.token||!TG.chat)return;
-  fetch('https://api.telegram.org/bot'+TG.token+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TG.chat,text})}).catch(()=>{});
+  if(!TG.relay)return;
+  fetch(TG.relay,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})}).catch(()=>{});
 }
 </script>
 </body>
